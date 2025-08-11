@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Smart Index",
+  "version": "1.0",
+  "description": "Smart sidebar index for ChatGPT conversations with search, pinning, and navigation",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Alt+I",
+        "mac": "Alt+I",
+        "linux": "Alt+I",
+        "windows": "Alt+I"
+      },
+      "description": "Toggle ChatGPT Smart Index sidebar"
+    }
+  },
+  "icons": {
+    "16": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iIzIwMjAyMCIvPgo8cGF0aCBkPSJNMyA0aDEwdjFIM3ptMCAzaDEwdjFIM3ptMCAzaDd2MUgzeiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K",
+    "32": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzIwMjAyMCIvPgo8cGF0aCBkPSJNNiA4aDIwdjJINnptMCA2aDIwdjJINnptMCA2aDE0djJINnoiIGZpbGw9IiNmZmYiLz4KPC9zdmc+",
+    "48": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzIwMjAyMCIvPgo8cGF0aCBkPSJNOSAxMmgzMHYzSDl6bTAgOWgzMHYzSDl6bTAgOWgyMXYzSDl6IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg=="
+  }
+}

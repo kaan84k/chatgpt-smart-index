@@ -1,0 +1,17 @@
+# See https://git-scm.com/docs/gitignore for details
+
+# Node modules (if you add npm packages in future)
+node_modules/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Chrome extension build artifacts
+/dist/
+
+# VS Code settings
+.vscode/
